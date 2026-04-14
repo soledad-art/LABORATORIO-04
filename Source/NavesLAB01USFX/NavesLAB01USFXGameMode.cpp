@@ -219,7 +219,7 @@ void ANavesLAB01USFXGameMode::Tick(float DeltaTime)
 
 void ANavesLAB01USFXGameMode::FormarNavesFrentePawn()
 {
-    if (!PlayerPawn || AEnemigos.Num() == 0) 
+    if (!PlayerPawn || AEnemigos.Num() == 0)
         return;
 
     FVector UbicacionPawn = PlayerPawn->GetActorLocation();
@@ -236,81 +236,12 @@ void ANavesLAB01USFXGameMode::FormarNavesFrentePawn()
         {
             // Interpolar suavemente a posición de formación
             FVector PosicionFormacion(PosicionBase.X, PosicionBase.Y + (i * EspaciadoVertical), PosicionBase.Z);
-			Nave->PosicionDestinoGameMode = PosicionFormacion;
+            Nave->PosicionDestinoGameMode = PosicionFormacion;
             //Nave->SetActorLocation(FMath::VInterpTo(Nave->GetActorLocation(), PosicionFormacion, GetWorld()->GetDeltaSeconds(), 2.0f));
             Nave->SetActorRotation(FRotator(0, 0, RotacionPawn.Pitch));  // Miran igual que Pawn
-			Nave->bMovimientoAutonomo = false;  // Pausar movimiento autónomo
+            Nave->bMovimientoAutonomo = false;  // Pausar movimiento autónomo
         }
     }
 
-        UE_LOG(LogTemp, Warning, TEXT("¡Naves formadas frente al jugador!"));
-
-    /*if (!PlayerPawn) return;
-    FVector UbicacionJugador = PlayerPawn->GetActorLocation();
-    FRotator RotacionJugador = PlayerPawn->GetActorRotation();
-    for (int32 i = 0; i < AEnemigos.Num(); i++)
-    {
-        if (AEnemigos[i])
-        {
-            float DesplazamientoY = (i - AEnemigos.Num() / 2) * EspaciadoVertical;
-            FVector NuevaUbicacion = UbicacionJugador + RotacionJugador.RotateVector(FVector(200, DesplazamientoY, 0));
-            AEnemigos[i]->SetActorLocation(NuevaUbicacion);
-        }
-	}*/
+    UE_LOG(LogTemp, Warning, TEXT("¡Naves formadas frente al jugador!"));
 }
-
-/*
-           // En lugar de la línea recta:
-for (int32 i = 0; i < 8; i++)
-{
-    float Radio = 500.0f;
-    float Angulo = i * (360.0f / 8.0f); // Distribución en 360 grados
-    float Radianes = FMath::DegreesToRadians(Angulo);
-
-    FVector PosicionCirculo(
-        FMath::Cos(Radianes) * Radio, 
-        FMath::Sin(Radianes) * Radio, 
-        100.0f
-    );
-
-    // ... el resto del Spawn igual ...
-}
-
-
-
-
-for (AMuro* Muro : AMuros)
-{
-    if (Muro)
-    {
-        FVector AlCentro = FVector::ZeroVector - Muro->GetActorLocation();
-        AlCentro.Normalize();
-
-        // Se mueven suavemente hacia el centro del mapa
-        Muro->AddActorWorldOffset(AlCentro * 1.5f);
-
-        Muro->Reaccionar();
-    }
-}
-
-
-  v en lugar de recto
-
-for (int32 i = 0; i < AEnemigos.Num(); i++)
-{
-    if (AEnemigo* Nave = AEnemigos[i])
-    {
-        // El offset en X depende de 'i' para crear la punta de la flecha
-        float OffsetV = FMath::Abs(i - (AEnemigos.Num() / 2)) * 100.0f;
-
-        FVector PosicionFormacion(
-            PosicionBase.X - OffsetV, // Empuja hacia atrás los extremos
-            PosicionBase.Y + (i * EspaciadoVertical),
-            PosicionBase.Z
-        );
-
-        Nave->PosicionDestinoGameMode = PosicionFormacion;
-        Nave->bMovimientoAutonomo = false;
-    }
-}
-*/

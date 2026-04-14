@@ -1,8 +1,8 @@
 #pragma once
-
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "NavesLAB01USFXGameMode.generated.h"
+
 
 // Forward Declarations para mejorar tiempos de compilación
 class AEnemigo;
